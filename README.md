@@ -5,7 +5,7 @@ The goal was to take the svg file containing two dense tables and turn it into a
 I rebuilt the content using semantic HTML tables so the information can be searched, read by screen readers, and viewed comfortably on any screen size.
 
 Live Demo:
-
+https://devaggutie.github.io/carrier-assessment/
 ---
 
 ## The Challenge
