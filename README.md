@@ -36,7 +36,7 @@ Some of the features include:
 * Reduced motion support
 * Lightweight JavaScript
 
-The responsive layout is handled entirely with CSS. JavaScript is only used to improve the experience with search functionality and a small data validation check that prevents duplicate or empty rows from being displayed.
+The responsive layout is handled entirely with CSS. JavaScript is only used to improve the experience with search functionality.
 
 ---
 
