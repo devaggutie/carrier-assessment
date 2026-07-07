@@ -1,0 +1,387 @@
+/* 
+   No brand/style guide was provided with this assessment, so this file intentionally does NOT invent a visual identity. The file is set to be able to easily swap the values that are most likely needing to be changed accoring to brand guidelines.
+*/
+ 
+:root {
+  --color-bg: #ffffff;             /* page background */
+  --color-surface: #f6f7f8;        /* card/panel background */
+  --color-surface-alt: #eef0f2;    /* alternate row / header background */
+  --color-border: #d8dce0;         /* hairline borders */
+  --color-text: #1a1d1f;           /* primary text */
+  --color-text-muted: #5b6168;     /* secondary/muted text */
+  --color-accent: #2b6cb0;         /* primary accent — links, focus, active states */
+  --color-accent-soft: rgba(43, 108, 176, 0.08); /* accent tint (hover/selection) */
+
+  /* replace with the organization's type font */
+  --font-display: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* swap for brand body typeface */
+  --radius: 6px;
+  --max-width: 1100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: var(--color-accent); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border); 
+  padding: 1.25rem 1rem;
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Placeholder for the QR code present on the physical service label.
+   No QR image was supplied with the source material, so this is a generic stand-in marking where the real artwork should be dropped in later. */
+
+.qr-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.qr-placeholder svg {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.qr-placeholder-label {
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+  max-width: 6.5rem;
+}
+
+.brand-display {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-text p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/*
+   Layout
+*/
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.intro p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  max-width: 70ch;
+}
+
+.table-section {
+  margin-top: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.section-note {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+/*
+   Search / filter control
+*/
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.search-wrap input[type="search"] {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  min-width: 220px;
+}
+
+.search-wrap input[type="search"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.result-count {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/*
+   Data tables — desktop default
+   Deliberately plain: a light surface, hairline borders, and a single neutral accent reserved for interactive states only (hover/focus). No color-coding of fault severity was specified in the brief, so none was invented here.
+*/
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table caption { text-align: left; }
+
+.data-table thead th {
+  text-align: left;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+  position: sticky;
+  top: 0;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: var(--color-surface-alt);
+}
+
+.data-table tbody tr:hover {
+  background: var(--color-accent-soft);
+}
+
+.data-table td {
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+
+.data-table td[data-label="Major"],
+.data-table td[data-label="Minor"] {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.code-cell {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.data-table tr.is-hidden {
+  display: none;
+}
+
+/*
+  Context section (system status / component test)
+*/
+.context-section {
+  margin-top: 2rem;
+}
+
+.context-section h2 {
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.context-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .context-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.context-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.context-card h3 {
+  margin-top: 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.context-card ul, .context-card ol {
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.context-card code {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+}
+
+.fine-print {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* 
+  Footer
+*/
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1.25rem 1rem 2rem;
+  text-align: center;
+}
+
+.site-footer p {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+/* 
+   MOBILE: transform tables into stacked cards
+   Each <tr> becomes a card; each <td> becomes a labeled row using its data-label attribute (rendered via ::before). The table stays semantic HTML the whole time, so screen readers and no-JS/no-CSS clients still get a normal table.
+*/
+@media (max-width: 640px) {
+  .data-table thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .data-table, .data-table tbody, .data-table tr, .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table tr {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-bottom: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-surface-alt);
+  }
+
+  .data-table td {
+    border: none;
+    padding: 0.35rem 0;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    min-width: 5.5rem;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+
+  .search-wrap input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .qr-placeholder {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/*
+   Print
+*/
+@media print {
+  body { background: #fff; color: #000; }
+  .site-header, .search-wrap { display: none; }
+  .qr-placeholder { display: none; }
+  .table-section, .context-card { border-color: #999; background: #fff; }
+  .data-table thead th { background: #eee; color: #000; }
+}
